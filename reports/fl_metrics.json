@@ -1,0 +1,37 @@
+{
+  "strategy": "FedAvg",
+  "n_clients": 4,
+  "rounds": [
+    {
+      "round": 0,
+      "fit_loss": null,
+      "eval_loss": null,
+      "global_recall@10": 0.09185872989553971,
+      "global_ndcg@10": 0.045460780673165294
+    },
+    {
+      "round": 1,
+      "fit_loss": 0.08638595143246505,
+      "eval_loss": 0.2502105955588563,
+      "global_recall@10": 0.0915271099320179,
+      "global_ndcg@10": 0.04550231906540132
+    },
+    {
+      "round": 2,
+      "fit_loss": 0.08656614550952665,
+      "eval_loss": 0.2564352857070348,
+      "global_recall@10": 0.09169291991377881,
+      "global_ndcg@10": 0.04545906466016677
+    }
+  ],
+  "final_test": {
+    "recall@5": 0.04276479363500746,
+    "recall@10": 0.07757334659373447,
+    "recall@20": 0.1352560914967678,
+    "ndcg@5": 0.0266485423755168,
+    "ndcg@10": 0.03770867136541119,
+    "ndcg@20": 0.05216815106859141,
+    "n_eval_users": 6033
+  },
+  "privacy": "Only item_emb and item_bias are aggregated; user_emb stays strictly on client."
+}

@@ -1,0 +1,55 @@
+# Dữ liệu bảo mật & cấu hình máy cá nhân
+ml/data/raw/tmdb_api_key.txt
+ml/data/raw/backend_url.txt
+.env
+.env.*
+android/local.properties
+*.keystore
+*.jks
+
+# File ảnh poster (nặng ~260 MB, tải lại bằng python -m ml.src.download_posters)
+android/app/src/main/assets/posters/
+
+# Dữ liệu gốc & dữ liệu sinh ra tự động từ code (train.csv, cache, exports, checkpoints)
+ml/data/raw/ml-1m/
+ml/data/raw/*.zip
+ml/data/processed/*
+!ml/data/processed/.gitkeep
+ml/data/exports/*
+!ml/data/exports/.gitkeep
+ml/experiments/runs/*
+!ml/experiments/runs/.gitkeep
+
+# Database & dữ liệu runtime của Admin / Web
+ml/data/processed/edgerec_admin.db*
+*.db
+*.sqlite
+*.sqlite3
+
+# File APK / AAB & build tạm của Android
+*.apk
+*.aab
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/*.iml
+android/app/*.iml
+
+# Python cache & môi trường ảo
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.idea/
+android/.idea/
+.agents/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,522 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{vietnamese}
+  \setmainfont{Times New Roman}
+\fi
+
+\usepackage[top=2.4cm,bottom=2.4cm,left=2.6cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{tocloft}
+
+\graphicspath{{./}{./reports/}{../icon_app/}{./icon_app/}}
+
+\onehalfspacing
+\setlength{\parindent}{0.7cm}
+\setlength{\parskip}{0.28em}
+\setlist[itemize]{leftmargin=1.3cm, topsep=0.2em, itemsep=0.15em}
+\setlist[enumerate]{leftmargin=1.3cm, topsep=0.2em, itemsep=0.15em}
+
+\captionsetup{font=small, labelfont=bf}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+
+\ifPDFTeX
+  \addto\captionsvietnamese{%
+    \renewcommand{\contentsname}{MỤC LỤC}%
+    \renewcommand{\listfigurename}{DANH SÁCH HÌNH ẢNH}%
+    \renewcommand{\listtablename}{DANH SÁCH BẢNG}%
+    \renewcommand{\figurename}{Hình}%
+    \renewcommand{\tablename}{Bảng}%
+    \renewcommand{\refname}{TÀI LIỆU THAM KHẢO}%
+  }
+\else
+  \renewcommand{\contentsname}{MỤC LỤC}
+  \renewcommand{\listfigurename}{DANH SÁCH HÌNH ẢNH}
+  \renewcommand{\listtablename}{DANH SÁCH BẢNG}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\refname}{TÀI LIỆU THAM KHẢO}
+\fi
+
+% Căn chỉnh tiêu đề Mục lục / Danh sách hình / Danh sách bảng giống mẫu
+\renewcommand{\cfttoctitlefont}{\huge\bfseries}
+\renewcommand{\cftloftitlefont}{\huge\bfseries}
+\renewcommand{\cftlottitlefont}{\huge\bfseries}
+\renewcommand{\cftaftertoctitle}{\vspace{0.3em}}
+\renewcommand{\cftafterloftitle}{\vspace{0.3em}}
+\renewcommand{\cftafterlottitle}{\vspace{0.3em}}
+
+\pagestyle{plain}
+
+\begin{document}
+
+% ==============================================================================
+% TRANG 1: TRANG BÌA (Cấu trúc theo đúng mẫu)
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width=2.4pt]
+    ([xshift=2.2cm,yshift=-2.0cm]current page.north west)
+    rectangle
+    ([xshift=-2.0cm,yshift=2.0cm]current page.south east);
+\end{tikzpicture}
+
+\centering
+\vspace*{0.4cm}
+{\fontsize{13}{17}\selectfont
+ĐẠI HỌC QUỐC GIA HÀ NỘI \\
+\textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}\par}
+
+\vspace{1.6cm}
+% Đặt file ảnh logo trường tên logo_uet.png vào cùng thư mục với file .tex để tự hiển thị
+\IfFileExists{logo_uet.png}{%
+  \includegraphics[height=3.4cm]{logo_uet.png}%
+}{%
+  \fbox{\parbox[c][3.2cm][c]{3.2cm}{\centering\small\textit{Logo Trường\\(thêm \texttt{logo\_uet.png}\\vào cùng thư mục)}}}%
+}
+
+\vspace{1.5cm}
+{\fontsize{18}{23}\selectfont\bfseries
+BÁO CÁO HỌC PHẦN\\
+DỰ ÁN\par}
+
+\vspace{0.9cm}
+{\fontsize{13}{17}\selectfont Đề tài\par}
+
+\vspace{0.6cm}
+{\fontsize{16}{22}\selectfont\bfseries
+XÂY DỰNG HỆ THỐNG GỢI Ý PHIM\\
+CÁ NHÂN HÓA TRÊN THIẾT BỊ DI ĐỘNG\\
+VỚI BPR-MF VÀ HỌC LIÊN KẾT\par}
+
+\vspace{1.8cm}
+{\fontsize{12.5}{17}\selectfont
+Giảng viên hướng dẫn: [Họ tên Giảng viên hướng dẫn]\par}
+
+\vfill
+\begin{flushright}
+\begin{minipage}{7.2cm}
+\raggedright
+\fontsize{12.5}{18}\selectfont
+Họ và tên: [Họ và tên sinh viên] \\
+Mã sinh viên: [Mã sinh viên] \\
+Lớp: [Tên lớp]
+\end{minipage}
+\end{flushright}
+\vspace*{0.6cm}
+\end{titlepage}
+
+% ==============================================================================
+% TRANG 2: Ý KIẾN ĐÁNH GIÁ
+% ==============================================================================
+\newpage
+\thispagestyle{empty}
+\vspace*{0.3cm}
+\begin{center}
+  {\fontsize{13}{17}\selectfont\textbf{Ý kiến đánh giá:}}
+\end{center}
+\vspace{0.4cm}
+\noindent\dotfill\\[0.75cm]
+\noindent\dotfill\\[0.75cm]
+\noindent\dotfill\\[0.75cm]
+\noindent\dotfill\\[0.75cm]
+\noindent\dotfill\\[0.75cm]
+\noindent\dotfill\\[0.75cm]
+\noindent\dotfill\\[0.75cm]
+\noindent\dotfill\\[0.75cm]
+\noindent\dotfill\\[1.2cm]
+
+\begin{center}
+  Điểm số \makebox[3.2cm]{\dotfill}\quad Điểm chữ \makebox[3.8cm]{\dotfill}
+\end{center}
+
+\vspace{1.2cm}
+\begin{flushright}
+\begin{minipage}{6.8cm}
+\centering
+Hà Nội, ngày \ldots, tháng \ldots, năm 20\ldots \\[0.2cm]
+Giảng viên đánh giá \\
+\textit{(Ký, ghi rõ họ tên)}
+\end{minipage}
+\end{flushright}
+
+% ==============================================================================
+% TRANG 3: LỜI CẢM ƠN
+% ==============================================================================
+\newpage
+\setcounter{page}{3}
+\begin{center}
+  {\fontsize{16}{20}\selectfont\textbf{LỜI CẢM ƠN}}
+\end{center}
+\vspace{0.4cm}
+
+Lời đầu tiên, em xin được gửi lời cảm ơn chân thành nhất đến [Thầy/Cô hướng dẫn], người đã tận tình hướng dẫn, định hướng chuyên môn và đóng góp nhiều ý kiến quý báu trong suốt quá trình em thực hiện học phần Dự án. Những góp ý sát sao về phương pháp nghiên cứu, thiết kế mô hình học máy trên thiết bị biên và tổ chức thực nghiệm đã giúp em hoàn thiện đề tài đúng định hướng và có chiều sâu kỹ thuật hơn.
+
+Em cũng xin gửi lời cảm ơn tới các thầy cô giảng dạy tại Trường Đại học Công nghệ -- Đại học Quốc gia Hà Nội đã trang bị cho em nền tảng kiến thức vững chắc về Khoa học Dữ liệu, Học máy và Phát triển Hệ thống phần mềm, tạo tiền đề để em xây dựng hoàn chỉnh hệ thống gợi ý phim \textbf{EdgeRec} từ pipeline huấn luyện Python, giao diện Web, trang quản trị cho tới ứng dụng di động Android.
+
+Trong quá trình nghiên cứu và triển khai không tránh khỏi những thiếu sót nhất định, em rất mong nhận được sự nhận xét và góp ý từ Quý Thầy/Cô để hệ thống ngày càng hoàn thiện hơn.
+
+\begin{flushright}
+Em xin chân thành cảm ơn!
+\end{flushright}
+
+% ==============================================================================
+% TRANG 4: TỔNG QUAN
+% ==============================================================================
+\newpage
+\begin{center}
+  {\fontsize{16}{20}\selectfont\textbf{TỔNG QUAN}}
+\end{center}
+\vspace{0.4cm}
+
+Báo cáo này trình bày quá trình thiết kế, cài đặt và đánh giá hệ thống \textbf{EdgeRec} -- một nền tảng gợi ý phim cá nhân hóa kết hợp \textbf{Bayesian Personalized Ranking -- Matrix Factorization (BPR-MF)} học trực tiếp trên thiết bị (on-device learning) và cơ chế \textbf{Học liên kết (Federated Learning -- FedAvg)} chạy ngầm nhằm đồng bộ tri thức cộng đồng mà vẫn bảo vệ quyền riêng tư người dùng.
+
+Khác với kiến trúc gợi ý truyền thống vốn yêu cầu gửi toàn bộ lịch sử tương tác về máy chủ trung tâm để huấn luyện lại, EdgeRec tách bạch hai thành phần tham số của mô hình: vector sở thích cá nhân ($\mathbf{p}_u$) luôn nằm cục bộ ngay trên điện thoại Android (lưu bằng Room Database) hoặc phiên trình duyệt Web, trong khi ma trận đặc trưng phim ($\mathbf{Q}$) và độ lệch chất lượng phim ($\mathbf{b}$) được chia sẻ theo cơ chế \textit{Sparse FedAvg}. Khi người dùng đánh dấu yêu thích hoặc đánh giá $1\text{--}5\star$, mô hình ngay lập tức cập nhật vector người dùng cục bộ và tính phần chênh lệch thưa cho các phim tương tác để đồng bộ ngầm với máy chủ thông qua kết nối LAN hoặc tunnel công khai \texttt{ngrok}.
+
+Bên cạnh lõi AI và học liên kết, hệ thống được hoàn thiện như một sản phẩm đa nền tảng gồm: (1) pipeline huấn luyện, đánh giá trên tập MovieLens 1M và làm giàu dữ liệu song ngữ Việt--Anh từ TMDB API; (2) ứng dụng Android viết bằng Kotlin và Jetpack Compose có khả năng hoạt động ngoại tuyến sau khi đồng bộ dữ liệu, hỗ trợ xem trailer trực tuyến và tìm kiếm phim trên YouTube; (3) luồng đóng góp phim 7 bước kèm kiểm tra trùng lặp tự động và trang quản trị \texttt{/admin} sử dụng SQLite để duyệt phim, quản lý thiết bị và xử lý báo cáo sai sót.
+
+% ==============================================================================
+% TRANG 5-7: MỤC LỤC, DANH SÁCH HÌNH ẢNH, DANH SÁCH BẢNG
+% ==============================================================================
+\newpage
+\tableofcontents
+
+\newpage
+\listoffigures
+
+\newpage
+\listoftables
+
+% ==============================================================================
+% NỘI DUNG CHÍNH (Mục tiêu <= 20 trang: ~14-16 trang)
+% ==============================================================================
+\newpage
+\section{GIỚI THIỆU}
+
+\subsection{Đặt vấn đề}
+Các hệ thống gợi ý phim hiện đại thường vận hành theo mô hình tập trung (centralized): toàn bộ lịch sử xem, lượt thích và đánh giá của người dùng được thu thập về máy chủ để huấn luyện định kỳ. Cách tiếp cận này bộc lộ ba hạn chế lớn trong bối cảnh ứng dụng di động thực tế: (i) \textbf{nguy cơ lộ thông tin riêng tư} khi dữ liệu hành vi cá nhân phải rời khỏi thiết bị; (ii) \textbf{độ trễ cập nhật sở thích} vì người dùng phải chờ đợt huấn luyện lại trên máy chủ mới thấy gợi ý thay đổi; và (iii) \textbf{phụ thuộc hoàn toàn vào kết nối mạng} mỗi khi cần tính điểm xếp hạng.
+
+Để giải quyết bài toán trên, mô hình gợi ý trên thiết bị biên (on-device recommendation) kết hợp cùng Học liên kết (Federated Learning -- FL) cho phép cá nhân hóa tức thì ngay trên điện thoại thông qua việc giữ nguyên vector người dùng tại máy khách, đồng thời vẫn học hỏi được xu hướng chung từ cộng đồng thông qua việc tổng hợp trọng số ẩn danh của các bộ phim.
+
+\subsection{Mục tiêu nghiên cứu}
+Dự án \textbf{EdgeRec} hướng tới bốn mục tiêu kỹ thuật trọng tâm:
+\begin{enumerate}
+  \item Xây dựng pipeline chuẩn cho bài toán gợi ý phản hồi ngầm trên bộ dữ liệu \textbf{MovieLens 1M} sử dụng thuật toán \textbf{BPR-MF}, đánh giá khách quan bằng giao thức tách thời gian \textit{leave-one-out} và các độ đo \texttt{Recall@K}, \texttt{NDCG@K}.
+  \item Triển khai thuật toán cập nhật BPR-MF trực tiếp trên ứng dụng Android (Kotlin, Jetpack Compose, Room) và Web Preview (Python), bảo đảm khả năng phản hồi tức thì và vận hành ngoại tuyến sau khi có dữ liệu.
+  \item Tích hợp cơ chế \textbf{Federated Learning (FedAvg)} theo cả hai hướng: mô phỏng đa client với thư viện Flower trên Python và đồng bộ thưa (\textit{Sparse FedAvg}) chạy ngầm ngoài thực tế giữa trình duyệt Web và nhiều thiết bị Android qua \texttt{ngrok}.
+  \item Hoàn thiện quy trình khai thác dữ liệu thực tế với TMDB API (poster, tóm tắt tiếng Việt, trailer trực tuyến), tìm kiếm xem phim trên YouTube, luồng đóng góp phim 7 bước và trang quản trị \texttt{/admin} dùng SQLite.
+\end{enumerate}
+
+\subsection{Phạm vi và câu hỏi nghiên cứu}
+Nghiên cứu tập trung vào hai câu hỏi chính:
+\begin{itemize}
+  \item \textbf{Câu hỏi 1:} Việc giữ cố định hoặc cập nhật có điều chuẩn vector đặc trưng phim kết hợp tối ưu hóa lại $\mathbf{p}_u$ trên thiết bị có giữ được chất lượng gợi ý vượt trội so với mô hình cơ sở theo độ phổ biến (Popularity Baseline) và cập nhật kịp thời khi người dùng thêm/bỏ tương tác hay không?
+  \item \textbf{Câu hỏi 2:} Khi triển khai \textit{Sparse FedAvg} chạy ngầm giữa các thiết bị thực (Web và Android APK), làm thế nào để chia sẻ tri thức đánh giá phim qua lại giữa các thiết bị mà vẫn giữ bí mật sở thích cá nhân và hỗ trợ khởi tạo ấm (warm-start) cho các phim mới do người dùng đóng góp?
+\end{itemize}
+
+\section{CƠ SỞ LÝ THUYẾT}
+
+\subsection{Bài toán gợi ý phản hồi ngầm và dữ liệu MovieLens 1M}
+Trong nhiều hệ thống giải trí, tín hiệu người dùng chủ yếu mang tính chất phản hồi ngầm (implicit feedback): ta biết người dùng đã thích hoặc đánh giá cao một bộ phim, nhưng không mặc định coi những phim chưa xem là không thích. Với tập người dùng $\mathcal{U}$ gồm $M$ người dùng và tập phim $\mathcal{I}$ gồm $N$ bộ phim, mỗi tương tác tích cực $(u, i) \in \mathcal{D}^+$ được trích từ các lượt đánh giá có điểm $\ge 4$ trên thang $1\text{--}5\star$.
+
+Để tránh rò rỉ dữ liệu tương lai (data leakage), bộ dữ liệu MovieLens 1M được sắp xếp theo trình tự thời gian $(\text{user\_id}, \text{timestamp}, \text{movie\_id})$ và tách theo giao thức \textit{leave-one-out} tất định:
+\begin{itemize}
+  \item Với người dùng có số lượt thích $n \ge 3$: tương tác mới nhất thuộc tập \textbf{Test}, tương tác áp chót thuộc tập \textbf{Validation}, toàn bộ các tương tác trước đó thuộc tập \textbf{Train}.
+  \item Với $n = 2$: tương tác đầu thuộc \textbf{Train}, tương tác sau thuộc \textbf{Test}. Với $n \le 1$: giữ toàn bộ trong \textbf{Train}.
+\end{itemize}
+Bộ từ điển ánh xạ chỉ số chỉ được xây dựng trên tập Train ($6{,}038$ người dùng, $3{,}525$ phim, $563{,}209$ cặp dương). Khi lấy mẫu âm (negative sampling) trong lúc huấn luyện, hệ thống loại bỏ toàn bộ các phim đã xuất hiện trong tập dương đã biết của người dùng để tránh gán nhãn sai.
+
+\subsection{Mô hình Bayesian Personalized Ranking (BPR-MF)}
+Khác với hồi quy điểm số MSE, \textbf{BPR-MF} tối ưu hóa trực tiếp thứ tự xếp hạng theo từng cặp phim $(i, j)$, trong đó $i \in \mathcal{I}_u^+$ là phim người dùng $u$ yêu thích và $j \notin \mathcal{I}_u^+$ là phim âm được lấy mẫu. Hàm dự đoán điểm sở thích của người dùng $u$ đối với phim $i$ có dạng:
+\begin{equation}
+  \hat{y}_{u,i} = \mathbf{p}_u^\top \mathbf{q}_i + b_i
+\end{equation}
+trong đó $\mathbf{p}_u \in \mathbb{R}^d$ là vector ẩn của người dùng, $\mathbf{q}_i \in \mathbb{R}^d$ là vector đặc trưng phim và $b_i \in \mathbb{R}$ là độ lệch riêng của phim. Xác suất để người dùng $u$ ưu tiên phim $i$ hơn phim $j$ được mô hình hóa qua hàm sigmoid $\sigma(x) = \frac{1}{1 + e^{-x}}$ trên hiệu điểm $\hat{y}_{u,ij} = \hat{y}_{u,i} - \hat{y}_{u,j}$. Hàm mục tiêu BPR có điều chuẩn $L_2$ được tối thiểu hóa là:
+\begin{equation}
+  \mathcal{L}_{\text{BPR}} = -\sum_{(u, i, j) \in \mathcal{D}_S} \ln \sigma(\hat{y}_{u,i} - \hat{y}_{u,j}) + \lambda \left(\|\mathbf{p}_u\|_2^2 + \|\mathbf{q}_i\|_2^2 + \|\mathbf{q}_j\|_2^2 + b_i^2 + b_j^2\right)
+\end{equation}
+
+Khi vận hành trên thiết bị di động, vector $\mathbf{p}_u$ được khởi tạo bằng trung bình toàn cục $\mathbf{p}_{\text{cold}}$ để giải quyết bài toán khởi đầu lạnh (cold-start). Mỗi khi người dùng thích hoặc đánh giá lại, thiết bị thực hiện tối ưu lại toàn bộ lịch sử hoạt động (replay BPR SGD) với hạng điều chuẩn tiệm cận (proximal regularization) $\lambda (\mathbf{p}_u - \mathbf{p}_{\text{cold}})$ giúp không bị quên các phim đã thích trước đó và cho phép hủy thích sạch (clean unlearning) khi người dùng bỏ chọn.
+
+\subsection{Chỉ số đánh giá xếp hạng}
+Chất lượng danh sách gợi ý độ dài $K \in \{5, 10, 20\}$ được đo trên tập người dùng đánh giá $\mathcal{U}_{\text{eval}}$ bằng hai độ đo chuẩn:
+\begin{equation}
+  \text{Recall}@K = \frac{1}{|\mathcal{U}_{\text{eval}}|} \sum_{u \in \mathcal{U}_{\text{eval}}} \mathbb{I}\left(\text{rank}(i_u^*) < K\right),
+  \qquad
+  \text{NDCG}@K = \frac{1}{|\mathcal{U}_{\text{eval}}|} \sum_{u \in \mathcal{U}_{\text{eval}}} \frac{\mathbb{I}\left(\text{rank}(i_u^*) < K\right)}{\log_2\left(\text{rank}(i_u^*) + 2\right)}
+\end{equation}
+Để kết quả công bằng, mọi phim đã xuất hiện ở lịch sử huấn luyện của người dùng được gán điểm $-\infty$ trước khi xếp hạng, đồng thời áp dụng quy tắc chia trung điểm (\textit{midpoint tie-breaking}) nếu có hai phim trùng điểm.
+
+\subsection{Học liên kết (Federated Learning) với FedAvg}
+Trong kiến trúc BPR-MF liên kết, các máy khách không gửi dữ liệu đánh giá thô hay $\mathbf{p}_u$ lên máy chủ trung tâm. Ở mỗi vòng giao tiếp $t$, máy chủ phân phối bộ tham số phim toàn cục $\Theta_{\text{item}}^{(t)} = (\mathbf{Q}^{(t)}, \mathbf{b}^{(t)})$ xuống tập máy khách tham gia. Mỗi máy khách $c$ cập nhật cục bộ dựa trên lịch sử riêng để thu được độ lệch $\Delta \Theta_{\text{item}, c}^{(t)}$ và gửi về máy chủ để tổng hợp trung bình có trọng số (\textbf{FedAvg}):
+\begin{equation}
+  \Theta_{\text{item}}^{(t+1)} = \Theta_{\text{item}}^{\text{base}} + \frac{\sum_{c \in \mathcal{C}} w_c \, \Delta \Theta_{\text{item}, c}^{(t)}}{w_0 + \sum_{c \in \mathcal{C}} w_c}
+\end{equation}
+trong đó $w_0$ đóng vai trò trọng số tiên nghiệm giúp ổn định mô hình trước cập nhật đơn lẻ từ một thiết bị, còn $\mathbf{p}_u$ của từng người dùng luôn được bảo toàn tuyệt đối trên thiết bị của người đó.
+
+\section{THIẾT KẾ VÀ XÂY DỰNG HỆ THỐNG EDGEREC}
+
+\subsection{Kiến trúc tổng thể hệ thống}
+Hệ thống EdgeRec được tổ chức thành bốn tầng phối hợp chặt chẽ, minh họa ở Hình~\ref{fig:arch}. Biểu tượng nhận diện của ứng dụng được trình bày ở Hình~\ref{fig:icon}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.9cm and 1.1cm,
+  box/.style={draw, rounded corners=4pt, align=center, font=\small, inner sep=6pt, fill=gray!6},
+  ext/.style={draw, dashed, rounded corners=4pt, align=center, font=\small, inner sep=6pt, fill=blue!4},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick}
+]
+  \node[box, minimum width=4.1cm] (apk) {\textbf{Ứng dụng Android (APK)}\\Kotlin $\cdot$ Jetpack Compose\\Room DB $\cdot$ \texttt{BprEngine}};
+  \node[box, right=1.6cm of apk, minimum width=4.1cm] (web) {\textbf{Giao diện Web \& Admin}\\User UI (\texttt{/}) $\cdot$ Admin (\texttt{/admin})\\Đồng bộ nền mỗi 10 giây};
+  \node[box, below=1.2cm of $(apk)!0.5!(web)$, minimum width=5.4cm, fill=orange!8] (srv) {\textbf{Backend Server (\texttt{serve.py})}\\HTTP REST API $\cdot$ \texttt{LocalEngine} $\cdot$ \texttt{AdminDatabase} (SQLite)\\Tunnel công khai \texttt{ngrok} (\texttt{serve\_ngrok.py})};
+  \node[box, left=1.1cm of srv, minimum width=3.5cm] (ml) {\textbf{Pipeline ML (Python)}\\MovieLens 1M $\cdot$ BPR-MF\\Flower FedAvg Simulation};
+  \node[ext, right=1.1cm of srv, minimum width=3.4cm] (ext) {\textbf{Dịch vụ ngoài}\\TMDB API v3 (Metadata)\\YouTube (Stream / Tìm kiếm)};
+
+  \draw[arr] (apk) -- node[left, font=\scriptsize, pos=0.55] {JSON / HTTPS} (srv);
+  \draw[arr] (srv) -- (apk);
+  \draw[arr] (web) -- node[right, font=\scriptsize, pos=0.55] {REST API} (srv);
+  \draw[arr] (srv) -- (web);
+  \draw[arr] (ml) -- node[above, font=\scriptsize] {Export JSON} (srv);
+  \draw[arr] (srv) -- node[above, font=\scriptsize] {Tra cứu} (ext);
+  \draw[arr] (apk) |- ([yshift=-0.7cm]srv.south) -| node[below, font=\scriptsize, pos=0.25] {Mở trailer / Xem phim} (ext);
+\end{tikzpicture}
+\caption{Kiến trúc tổng thể hệ thống EdgeRec đa nền tảng.}
+\label{fig:arch}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.24\textwidth]{icon_app.png}
+\caption{Biểu tượng nhận diện ứng dụng EdgeRec (\texttt{icon\_app.png}).}
+\label{fig:icon}
+\end{figure}
+
+Các phân hệ chính gồm:
+\begin{itemize}
+  \item \textbf{Pipeline ML (\texttt{ml/src/}):} Xử lý MovieLens 1M, huấn luyện PyTorch BPR-MF, làm giàu dữ liệu TMDB, xuất tệp \texttt{bpr\_mf.json} và \texttt{movies.json} đồng bộ sang thư mục tài nguyên Android.
+  \item \textbf{Ứng dụng Android (\texttt{android/}):} Xây dựng với \texttt{compileSdk 35}, \texttt{minSdk 26}, sử dụng Room lưu trữ danh sách phim, lịch sử tương tác và trạng thái vector người dùng ngay trên thiết bị.
+  \item \textbf{Backend Server (\texttt{serve.py}, \texttt{admin\_db.py}, \texttt{admin\_page.py}):} Phục vụ đồng thời giao diện người dùng Web, bảng điều khiển Admin \texttt{/admin} và các endpoint REST API cho APK.
+  \item \textbf{Kênh công khai \texttt{ngrok} (\texttt{serve\_ngrok.py}):} Tự động mở tunnel HTTPS công khai trỏ tới cổng \texttt{7860}, ghi URL vào \texttt{ml/data/raw/backend\_url.txt} để điện thoại kết nối từ bất kỳ mạng 4G/Wi-Fi nào.
+\end{itemize}
+
+\subsection{Cơ chế gợi ý trên thiết bị và khởi tạo ấm}
+Trên Android (\texttt{BprEngine.kt}) và Web (\texttt{LocalEngine}), hệ thống cung cấp ba tác vụ AI cốt lõi chạy ngoại tuyến ngay sau khi tải mô hình nền:
+\begin{enumerate}
+  \item \textbf{Cập nhật cá nhân hóa tức thì:} Các phim được bấm Yêu thích hoặc chấm $4\text{--}5\star$ đưa vào tập dương (phim $5\star$ được nhấn mạnh hệ số gấp đôi); các phim chấm $1\text{--}2\star$ đưa vào tập âm tường minh và được ẩn khỏi danh sách gợi ý hàng đầu. Việc tối ưu lại từ $\mathbf{p}_{\text{cold}}$ theo toàn bộ lịch sử giúp loại bỏ hoàn toàn ảnh hưởng của các phim vừa bỏ thích.
+  \item \textbf{Gợi ý phim tương tự:} Tính độ tương đồng cosine giữa các vector $\mathbf{q}_i$ đã chuẩn hóa để hiển thị dải ``Phim tương tự'' trong màn hình chi tiết.
+  \item \textbf{Khởi tạo ấm (Warm-start) cho phim mới:} Khi Admin duyệt một phim mới chưa từng có trong MovieLens 1M, hàm khởi tạo ấm tính trung bình có trọng số vector các phim cùng thể loại (dựa trên số lượng thể loại trùng lặp), chuẩn hóa về độ dài trung bình của toàn bộ tập $\mathbf{Q}$ và hiệu chỉnh $b_{\text{new}}$ dựa trên điểm đánh giá TMDB \texttt{voteAverage} trong biên $[-0.15, +0.25]$. Nhờ vậy, phim mới được đưa vào xếp hạng BPR ngay lập tức mà không cần huấn luyện lại toàn bộ mạng.
+\end{enumerate}
+
+\subsection{Học liên kết chạy ngầm giữa Web và các thiết bị APK}
+Hệ thống hỗ trợ song song mô phỏng Flower FedAvg trên dữ liệu chia theo client (\texttt{federated/simulate.py}) và cơ chế \textbf{Live Cross-Device Sparse FedAvg} chạy hoàn toàn ngầm ngoài thực tế giữa trình duyệt Web và các máy APK (không hiển thị nút bật/tắt gây phiền người dùng). Quy trình được trình bày ở Hình~\ref{fig:flflow}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm and 1.2cm,
+  blk/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=5pt, fill=green!5},
+  arr/.style={-{Stealth[length=2mm]}, semithick}
+]
+  \node[blk, minimum width=4.0cm] (devA) {\textbf{Thiết bị A (APK / Web)}\\Giữ $\mathbf{p}_A$ cục bộ\\Tính \textit{sparse delta} $(\Delta \mathbf{q}_i, \Delta b_i)$\\chỉ cho các phim đã tương tác};
+  \node[blk, right=1.5cm of devA, minimum width=4.6cm, fill=orange!7] (srv) {\textbf{Server (\texttt{admin\_db.py})}\\Lưu theo cặp $(\text{deviceId}, \text{movieId})$\\Giới hạn chuẩn $\|\Delta\mathbf{q}\|\le 2.5, |\Delta b|\le 1$\\Tổng hợp FedAvg \& tăng \texttt{version}};
+  \node[blk, right=1.5cm of srv, minimum width=4.0cm] (devB) {\textbf{Thiết bị B (Web / APK khác)}\\Giữ $\mathbf{p}_B$ cục bộ\\Tải ngầm \texttt{GET /api/fl/global}\\Cập nhật $\mathbf{Q}, \mathbf{b}$ theo \texttt{movieId}};
+
+  \draw[arr] (devA) -- node[above, font=\scriptsize] {\texttt{POST /api/fl/submit}} (srv);
+  \draw[arr] (srv) -- node[above, font=\scriptsize] {Chỉ gửi mục đổi} (devB);
+\end{tikzpicture}
+\caption{Luồng đồng bộ Học liên kết thưa (Sparse FedAvg) chạy ngầm bảo toàn quyền riêng tư.}
+\label{fig:flflow}
+\end{figure}
+
+Thiết kế đồng bộ thưa mang lại ba ưu điểm kỹ thuật quan trọng:
+\begin{itemize}
+  \item \textbf{Tính lũy đẳng (Idempotent) và hỗ trợ quên sạch:} Trên SQLite (\texttt{fl\_client\_item\_deltas}), mỗi lần thiết bị gửi cập nhật lên, máy chủ thay thế toàn bộ các dòng cũ của chính \texttt{deviceId} đó rồi tính lại FedAvg cho tập phim bị ảnh hưởng. Nhờ vậy, khởi động lại app nhiều lần không gây cộng dồn sai lệch, và khi người dùng bỏ thích hoặc đặt lại mặc định, độ lệch cũ tự động được thu hồi.
+  \item \textbf{Băng thông cực nhẹ:} Thay vì truyền toàn bộ ma trận $3{,}525 \times 64$, APK và Web chỉ tải về các phim có \texttt{fl\_item\_versions.version > sinceVersion}. Phiên bản trên Android được giữ theo vòng đời phiên chạy trong RAM để luôn đồng bộ lại đầy đủ sau mỗi lần khởi động nguội ứng dụng.
+  \item \textbf{Bảo mật và đa nền tảng:} Tham số \texttt{ngrok-skip-browser-warning} được gắn sẵn trong \texttt{BackendClient.kt} giúp các cuộc gọi nền qua mạng 4G/Wi-Fi ngoài không bị trang cảnh báo của \texttt{ngrok} chặn.
+\end{itemize}
+
+\subsection{Quy trình đóng góp phim, TMDB/YouTube và Admin Dashboard}
+Để mở rộng kho phim ngoài tập tĩnh MovieLens 1M, hệ thống cài đặt luồng đóng góp 7 bước gắn với kiểm duyệt quản trị viên như tóm tắt trong Bảng~\ref{tab:contrib}.
+
+\begin{table}[H]
+\centering
+\caption{Quy trình 7 bước đóng góp phim, kiểm duyệt Admin và cập nhật mô hình.}
+\label{tab:contrib}
+\small
+\begin{tabularx}{\textwidth}{@{}c l X@{}}
+\toprule
+\textbf{Bước} & \textbf{Thành phần thực hiện} & \textbf{Chức năng chi tiết} \\
+\midrule
+1 & Người dùng (Web / APK) & Nhập tên phim cần bổ sung vào mục Đóng góp. \\
+2 & Backend / \texttt{TmdbClient} & Tra cứu danh sách ứng viên từ TMDB API v3 (kèm thông tin trùng lặp). \\
+3 & Người dùng & Chọn và xác nhận đúng bộ phim mong muốn từ danh sách. \\
+4 & Backend / \texttt{TmdbClient} & Tự động lấy metadata song ngữ, poster URL và khóa trailer YouTube (chỉ phát trực tuyến, không tải video về máy). \\
+5 & Bộ kiểm tra trùng lặp & Kiểm tra 3 mức: trùng \texttt{tmdbId}, trùng tên chuẩn hóa ở năm $\pm 1$, hoặc độ tương đồng chuỗi $\ge 88\%$. \\
+6 & \texttt{AdminDatabase} (\texttt{/admin}) & Lưu phim vào SQLite trạng thái \texttt{pending}; Admin xem xét để duyệt hoặc từ chối. \\
+7 & \texttt{LocalEngine} \& \texttt{BprEngine} & Khi được duyệt, cấp \texttt{movieId}/\texttt{itemIndex} mới, warm-start vector BPR-MF và đồng bộ xuống các APK qua \texttt{/api/app/sync}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ngoài ra, tính năng \textbf{Xem phim} được chuẩn hóa chuyển hướng sang tìm kiếm YouTube với truy vấn \texttt{"Phim <Tên phim trong dataset> <Năm>"}, khóa TMDB API được giữ an toàn phía build/server (ẩn hoàn toàn khỏi giao diện APK người dùng), và các thông báo lỗi kỹ thuật được chuyển thành thông báo tiếng Việt thân thiện. Trang quản trị \texttt{/admin} cung cấp đầy đủ 5 phân hệ: \textit{Dashboard} thống kê tổng quan, \textit{Movie Management} (thêm, sửa, ẩn/hiện, xóa phim), \textit{Contribution Management} (duyệt/từ chối), \textit{User Management} (theo dõi tương tác, vòng FL và khóa thiết bị theo \texttt{deviceId}) và \textit{Reports} (xử lý phản ánh phim sai/trùng).
+
+\section{THỰC NGHIỆM VÀ ĐÁNH GIÁ}
+
+\subsection{Thiết lập thực nghiệm}
+Toàn bộ thực nghiệm huấn luyện và đánh giá mô hình được tiến hành trên dữ liệu \textbf{MovieLens 1M} thực tế (không dùng dữ liệu giả lập) với cấu hình trong \texttt{ml/src/config.py} được liệt kê ở Bảng~\ref{tab:hyper}.
+
+\begin{table}[H]
+\centering
+\caption{Thống kê chia dữ liệu và siêu tham số huấn luyện BPR-MF.}
+\label{tab:hyper}
+\small
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Thông số dữ liệu} & \textbf{Giá trị} & \textbf{Siêu tham số mô hình} & \textbf{Giá trị} \\
+\midrule
+Số người dùng (Train) & $6{,}038$ & Chiều vector ẩn ($d$) & $64$ \\
+Số bộ phim nền ($\mathcal{I}$) & $3{,}525$ & Bộ tối ưu / Learning rate & Adam / $0.005$ \\
+Số cặp dương Train & $563{,}209$ & Lịch giảm LR & \texttt{ReduceLROnPlateau} ($\times 0.5$) \\
+Tập Validation / Test & $6{,}031$ / $6{,}033$ & Điều chuẩn $L_2$ (\texttt{weight\_decay}) & $5 \times 10^{-4}$ \\
+Catalog sau làm giàu TMDB & $3{,}535$ phim ($3{,}519$ poster) & Số mẫu âm / batch / patience & $4$ / $2{,}048$ / $6$ (dừng ở epoch 24) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kết quả huấn luyện mô hình BPR-MF}
+Quá trình huấn luyện đạt điểm tốt nhất trên tập Validation tại \textbf{epoch 18} với \texttt{Val Recall@10 = 0.0919} trước khi cơ chế dừng sớm (\textit{early stopping}, \texttt{patience = 6}) kết thúc ở epoch 24. Hình~\ref{fig:train} thể hiện đồng thời bốn góc nhìn của quá trình huấn luyện: hàm mất mát \texttt{Train BPR Loss} giảm nhanh từ khoảng $0.343$ xuống dưới $0.09$, chỉ số xếp hạng trên Validation hội tụ ổn định, độ phân tán embedding tăng đều trong khi bộ điều phối tự động hạ \textit{learning rate} khi đường Validation đi ngang.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{training_curves.png}
+\caption{Diễn biến huấn luyện mô hình BPR-MF trên MovieLens 1M (\texttt{best\_epoch = 18}).}
+\label{fig:train}
+\end{figure}
+
+\subsection{So sánh với Popularity Baseline trên tập Test}
+Để kiểm chứng năng lực cá nhân hóa, mô hình BPR-MF tại \texttt{best\_epoch = 18} được đối chiếu với đường cơ sở xếp hạng theo độ phổ biến (\textbf{Popularity Baseline}) trên toàn bộ $6{,}033$ người dùng của tập Test. Kết quả chi tiết ở Hình~\ref{fig:eval} và Bảng~\ref{tab:test} cho thấy BPR-MF vượt trội gần gấp đôi trên mọi ngưỡng cắt $K \in \{5, 10, 20\}$ (tăng từ $+91\%$ đến $+102\%$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{eval_comparison.png}
+\caption{So sánh BPR-MF và Popularity Baseline trên tập Test MovieLens 1M ($n = 6{,}033$ users).}
+\label{fig:eval}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Bảng kết quả đánh giá mô hình BPR-MF trên tập Test ($n = 6{,}033$ người dùng).}
+\label{tab:test}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Recall@5} & \textbf{Recall@10} & \textbf{Recall@20} & \textbf{NDCG@5} & \textbf{NDCG@10} & \textbf{NDCG@20} \\
+\midrule
+Popularity Baseline & $0.0211$ & $0.0393$ & $0.0676$ & $0.0135$ & $0.0193$ & $0.0264$ \\
+\textbf{BPR-MF (Centralized)} & $0.0424$ & $0.0767$ & $0.1361$ & $0.0260$ & $0.0369$ & $0.0518$ \\
+Mức cải thiện so với Baseline & $+102\%$ & $+95\%$ & $+101\%$ & $+93\%$ & $+91\%$ & $+96\%$ \\
+\textbf{BPR-MF + Flower FedAvg} & $\mathbf{0.0428}$ & $\mathbf{0.0776}$ & $0.1353$ & $\mathbf{0.0266}$ & $\mathbf{0.0377}$ & $\mathbf{0.0522}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kết quả Học liên kết (Flower FedAvg) và kiểm thử thực tế}
+Ở phần mô phỏng Học liên kết bằng thư viện Flower với $4$ client độc lập (chỉ chia sẻ \texttt{item\_emb} và \texttt{item\_bias}, giữ \texttt{user\_emb} hoàn toàn tại client), kết quả qua các vòng giao tiếp được minh họa ở Hình~\ref{fig:fl}. Giá trị \texttt{FedAvg Train Loss} duy trì ổn định quanh $0.0864\text{--}0.0866$, \texttt{Global Recall@10} đạt $0.0915\text{--}0.0919$, và khi đánh giá cuối cùng trên tập Test ($6{,}033$ người dùng), mô hình liên kết giữ vững chất lượng tương đương thậm chí nhỉnh nhẹ ở các ngưỡng top đầu (\texttt{Recall@10 = 0.0776}, \texttt{NDCG@10 = 0.0377} như ghi ở Bảng~\ref{tab:test}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{fl_convergence.png}
+\caption{Hội tụ của mô hình Flower FedAvg qua các vòng giao tiếp với $4$ client.}
+\label{fig:fl}
+\end{figure}
+
+Trong kịch bản kiểm thử vận hành thực tế qua \texttt{ngrok} giữa trình duyệt Web và ứng dụng Android APK trên mạng di động:
+\begin{itemize}
+  \item \textbf{Đóng góp phim \& đồng bộ catalog:} Phim mới đóng góp từ APK gửi qua \texttt{ngrok} hiển thị tức thì tại hàng đợi kiểm duyệt của \texttt{/admin}; ngay sau khi Admin phê duyệt, APK đồng bộ về danh mục và gợi ý được phim mới nhờ khởi tạo ấm.
+  \item \textbf{Đồng bộ FL chạy ngầm giữa các thiết bị:} Thiết bị APK và Web trao đổi thành công các bản cập nhật thưa qua \texttt{/api/fl/submit} và \texttt{/api/fl/global} mà không truyền dữ liệu cá nhân thô. Quá trình kiểm thử thực nghiệm cũng làm rõ một đặc tính quan trọng của thuật toán BPR theo cặp: khi thiết bị $A$ đánh giá $1\star$ cho một phim, mô hình không chỉ giảm $b_i$ mà còn đẩy $\mathbf{q}_i$ ra xa vector $\mathbf{p}_A$; do đó với một thiết bị $B$ có vector sở thích gần như ngược hướng ($\mathbf{p}_B^\top \mathbf{p}_A < 0$), tích vô hướng $\mathbf{p}_B^\top \Delta\mathbf{q}_i$ có thể mang dấu dương nhỏ ($\approx +0.004$) nếu độ dốc BPR gần bão hòa. Đây là cơ sở thực nghiệm hữu ích để cân chỉnh trọng số giữa độ lệch chất lượng chung $b_i$ và đặc trưng ẩn $\mathbf{q}_i$ ở các bản nâng cấp tiếp theo.
+\end{itemize}
+
+\section{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\subsection{Kết luận}
+Đề tài đã xây dựng hoàn chỉnh hệ thống \textbf{EdgeRec} đáp ứng đầy đủ các yêu cầu từ thuật toán lõi đến sản phẩm ứng dụng thực tế. Mô hình BPR-MF huấn luyện trên MovieLens 1M đạt mức cải thiện từ $+91\%$ tới $+102\%$ so với đường cơ sở phổ biến; cơ chế học trên thiết bị kết hợp Flower FedAvg và đồng bộ thưa chạy ngầm giúp bảo vệ quyền riêng tư người dùng mà vẫn giữ nguyên độ chính xác gợi ý (\texttt{Test Recall@10 = 0.0776}, \texttt{NDCG@10 = 0.0377}). Bên cạnh đó, hệ sinh thái công cụ gồm ứng dụng Android Kotlin/Compose, giao diện Web, Admin Dashboard \texttt{/admin}, tích hợp TMDB/YouTube trực tuyến và tunnel \texttt{ngrok} cho phép triển khai trình diễn xuyên mạng thuận tiện.
+
+\subsection{Hướng phát triển}
+Trong tương lai, hệ thống có thể mở rộng theo ba hướng: (1) hiệu chỉnh hệ số cập nhật bất đối xứng giữa thành phần chất lượng toàn cục $b_i$ và vector ẩn $\mathbf{q}_i$ cho các đánh giá tường minh $1\star / 5\star$ trong \textit{Sparse FedAvg} để phản ánh đồng thuận chất lượng rõ nét hơn giữa các thiết bị khác gu; (2) bổ sung nhiễu bảo mật vi phân (Differential Privacy) hoặc mã hóa an toàn (Secure Aggregation) cho gói tin FL; và (3) hỗ trợ đồng bộ đa phiên có xác thực tài khoản bên cạnh định danh thiết bị hiện tại.
+
+% ==============================================================================
+% TÀI LIỆU THAM KHẢO
+% ==============================================================================
+\newpage
+\begin{thebibliography}{9}
+
+\bibitem{rendle2009bpr}
+S. Rendle, C. Freudenthaler, Z. Gantner, and L. Schmidt-Thieme,
+``BPR: Bayesian Personalized Ranking from Implicit Feedback,''
+in \textit{Proceedings of the 25th Conference on Uncertainty in Artificial Intelligence (UAI)}, 2009, pp. 452--461.
+
+\bibitem{koren2009mf}
+Y. Koren, R. Bell, and C. Volinsky,
+``Matrix Factorization Techniques for Recommender Systems,''
+\textit{Computer}, vol. 42, no. 8, pp. 30--37, Aug. 2009.
+
+\bibitem{mcmahan2017fedavg}
+B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y Arcas,
+``Communication-Efficient Learning of Deep Networks from Decentralized Data,''
+in \textit{Proceedings of the 20th International Conference on Artificial Intelligence and Statistics (AISTATS)}, 2017, pp. 1273--1282.
+
+\bibitem{ammannagari2020fedrec}
+M. Ammad-ud-din, E. Ivannikova, S. A. Khan, W. Oyomno, Q. Fu, K. E. Tan, and A. Flanagan,
+``Federated Collaborative Filtering for Privacy-Preserving Personalized Recommendation System,''
+\textit{arXiv preprint arXiv:1901.09888}, 2019.
+
+\bibitem{beutel2020flower}
+D. J. Beutel, T. Topal, A. Mathur, X. Qiu, J. Fernandez-Marques, Y. Gao, L. Sani, K. H. Li, T. Parcollet, P. P. B. de Gusmão, and N. D. Lane,
+``Flower: A Friendly Federated Learning Research Framework,''
+\textit{arXiv preprint arXiv:2007.14390}, 2020.
+
+\bibitem{harper2015movielens}
+F. M. Harper and J. A. Konstan,
+``The MovieLens Datasets: History and Context,''
+\textit{ACM Transactions on Interactive Intelligent Systems (TiiS)}, vol. 5, no. 4, pp. 1--19, Dec. 2015.
+
+\bibitem{paszke2019pytorch}
+A. Paszke et al.,
+``PyTorch: An Imperative Style, High-Performance Deep Learning Library,''
+in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 32, 2019, pp. 8024--8035.
+
+\bibitem{tmdbapi}
+The Movie Database (TMDB), ``TMDB API v3 Documentation.'' [Online]. Available: \url{https://developer.themoviedb.org/docs}
+
+\bibitem{androidcompose}
+Google Android Developers, ``Jetpack Compose \& Room Persistence Library Documentation.'' [Online]. Available: \url{https://developer.android.com/develop/ui/compose}
+
+\end{thebibliography}
+
+\end{document}

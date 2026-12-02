@@ -1,0 +1,82 @@
+{
+  "recall@5": 0.04243328360682911,
+  "recall@10": 0.07674457152328858,
+  "recall@20": 0.13608486656721366,
+  "ndcg@5": 0.026048486044586584,
+  "ndcg@10": 0.0369074847677301,
+  "ndcg@20": 0.05175092759015235,
+  "n_test_users": 6033,
+  "split": "test",
+  "best_epoch": 18,
+  "selection_metric": "recall@10",
+  "selection_value": 0.09185872989553971,
+  "popularity": {
+    "recall@5": 0.021050886789325377,
+    "recall@10": 0.03928393833913476,
+    "recall@20": 0.0676280457483839,
+    "ndcg@5": 0.013501961809236475,
+    "ndcg@10": 0.019299236240077792,
+    "ndcg@20": 0.026406622165564067
+  },
+  "beats_popularity_recall@10": true,
+  "synthetic": false,
+  "drop_stats": {
+    "val": {
+      "split": "val",
+      "n_before": 6035,
+      "n_after": 6031,
+      "n_dropped": 4,
+      "n_dropped_unseen_user": 0,
+      "n_dropped_unseen_item": 4,
+      "n_dropped_item_only_user_known": 4,
+      "n_unique_unseen_items": 4,
+      "n_unique_unseen_users": 0,
+      "unseen_item_ids_sample": [
+        228,
+        1787,
+        3377,
+        2818
+      ],
+      "unseen_user_ids_sample": []
+    },
+    "test": {
+      "split": "test",
+      "n_before": 6037,
+      "n_after": 6033,
+      "n_dropped": 4,
+      "n_dropped_unseen_user": 0,
+      "n_dropped_unseen_item": 4,
+      "n_dropped_item_only_user_known": 4,
+      "n_unique_unseen_items": 4,
+      "n_unique_unseen_users": 0,
+      "unseen_item_ids_sample": [
+        3280,
+        3205,
+        2914,
+        3026
+      ],
+      "unseen_user_ids_sample": []
+    },
+    "n_items_never_in_train": 8,
+    "items_never_in_train_sample": [
+      228,
+      1787,
+      2818,
+      2914,
+      3026,
+      3205,
+      3280,
+      3377
+    ],
+    "note": "Users/items without a train interaction have no embedding, so hold-out rows that map to them are dropped. With time-LOO, unseen users in val/test should be ~0; unseen items are cold movies that only appear as a hold-out like."
+  },
+  "split_protocol": {
+    "name": "leave_one_out_time_ordered",
+    "random": false,
+    "seed_used_for_split": null,
+    "rule": "n>=3: last=test, second-last=val, rest=train; n==2: last=test first=train; n<=1: train only",
+    "n_users_ge3": 6035,
+    "n_users_eq2": 2,
+    "n_users_le1": 1
+  }
+}
